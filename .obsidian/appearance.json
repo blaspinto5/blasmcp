@@ -1,0 +1,8 @@
+{
+  "cssTheme": "Minimal",
+  "enabledCssSnippets": [
+    "graph-styler-__none__",
+    "graph-styler-cyber"
+  ],
+  "theme": "obsidian"
+}

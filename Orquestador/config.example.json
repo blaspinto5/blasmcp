@@ -1,0 +1,11 @@
+{
+  "vault_path": "C:/Users/Peruano Pinto/Desktop/blasmcp/blasmcp",
+  "repo_path": "C:/Users/Peruano Pinto/Documents/Codex/2026-07-09/necesito/work/claude-work-mcp",
+  "claude_model_planner": "claude-sonnet-5",
+  "claude_model_reviewer": "claude-sonnet-5",
+  "sandbox": "read-only",
+  "actor": "claude-cowork",
+  "proyecto": "Proyectos/20260710-1530-orquestador-claude-codex",
+  "allow_write": false,
+  "allow_commands": false
+}

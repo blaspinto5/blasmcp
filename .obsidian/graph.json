@@ -1,0 +1,51 @@
+{
+  "collapse-filter": true,
+  "search": "",
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:\"Handoffs\"",
+      "color": {
+        "a": 1,
+        "rgb": 3800852
+      }
+    },
+    {
+      "query": "path:\"Atlas/Conceptos\"",
+      "color": {
+        "a": 1,
+        "rgb": 16722902
+      }
+    },
+    {
+      "query": "path:\"Atlas/Estados\"",
+      "color": {
+        "a": 1,
+        "rgb": 1503487
+      }
+    },
+    {
+      "query": "path:\"Atlas/Actores\"",
+      "color": {
+        "a": 1,
+        "rgb": 11032055
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": false,
+  "textFadeMultiplier": 1.2,
+  "nodeSizeMultiplier": 2.4,
+  "lineSizeMultiplier": 0.3,
+  "collapse-forces": false,
+  "centerStrength": 0.05,
+  "repelStrength": 18,
+  "linkStrength": 0.2,
+  "linkDistance": 150,
+  "scale": 0.09392927902846868,
+  "close": true
+}
