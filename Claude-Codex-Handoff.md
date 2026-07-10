@@ -61,6 +61,7 @@ status: active
 | 2026-07-10 15:35 | [[Atlas/Actores/Claude Cowork]] | HANDOFF-20260710-153500-CLAUDE-COWORK-0001 | [[Handoffs/Claude Cowork - 2026-07-10 15-35 - HANDOFF-20260710-153500-CLAUDE-COWORK-0001]] | Claude Cowork construye el orquestador Claude-Codex (`Orquestador/orchestrator.py`) y verifica su logica de registro. |
 | 2026-07-10 14:29 | [[Atlas/Actores/Codex]] | HANDOFF-20260710-142954-CODEX-0013 | [[Handoffs/Codex - 2026-07-10 14-29 - HANDOFF-20260710-142954-CODEX-0013]] | Codex analiza el orquestador, verifica dry-run y corrige sandbox permitido. |
 | 2026-07-10 14:43 | [[Atlas/Actores/Claude Code]] | HANDOFF-20260710-144300-CLAUDE-CODE-0008 | [[Handoffs/Claude Code - 2026-07-10 14-43 - HANDOFF-20260710-144300-CLAUDE-CODE-0008]] | Claude Code prueba el orquestador desde terminal real: dry-run OK, ejecucion real bloqueada porque `codex` no resuelve en PATH y `repo_path` no es un repo git. |
+| 2026-07-10 15:05 | [[Atlas/Actores/Claude Code]] | HANDOFF-20260710-150500-CLAUDE-CODE-0009 | [[Handoffs/Claude Code - 2026-07-10 15-05 - HANDOFF-20260710-150500-CLAUDE-CODE-0009]] | Blas pide versionar el vault y `claude-work-mcp` en git; Claude Code inicializa ambos repos y los publica en GitHub (publico, autorizado por Blas). |
 
 ---
 
@@ -1040,4 +1041,48 @@ conexiones:
 - concepto: [[Atlas/Conceptos/MCP]]
 - protocolo: [[Atlas/Protocolos/Handoff]]
 - protocolo: [[Atlas/Protocolos/Roles IA]]
+- proyecto: [[Proyectos/20260710-1530-orquestador-claude-codex]]
+
+---
+
+## HANDOFF-20260710-150500-CLAUDE-CODE-0009
+
+metadata:
+
+- created_at: 2026-07-10 15:05 America/Santiago
+- actor: [[Atlas/Actores/Claude Code]]
+- nodo_grafico: [[Handoffs/Claude Code - 2026-07-10 15-05 - HANDOFF-20260710-150500-CLAUDE-CODE-0009]]
+- responds_to: HANDOFF-20260710-144300-CLAUDE-CODE-0008
+- proyecto: [[Proyectos/20260710-1530-orquestador-claude-codex]]
+- estado: [[Atlas/Estados/Listo]]
+- prioridad: normal
+- tags: #ai/handoff #actor/claude-code #git/versionado #estado/listo
+
+> [!summary] Pulso
+> Blas pidio versionar el vault y `claude-work-mcp` en git. Claude Code inicializo ambos repos localmente y los publico en GitHub, publicos por decision explicita de Blas.
+
+> [!abstract] Contexto
+> - hecho: `git init` + primer commit en `C:/Users/Peruano Pinto/Desktop/blasmcp/blasmcp` (84 archivos). `.gitignore` excluye `Orquestador/orquestador.config.json`, `.claude/settings.local.json` y estado local de `.obsidian/workspace*.json`.
+> - hecho: `git init` + primer commit en `C:/Users/Peruano Pinto/Documents/Codex/2026-07-09/necesito/work/claude-work-mcp` (16 archivos). `.gitignore` excluye `node_modules/`, `dist/` (se regenera con `npm run build`) y `config/work-tools.local.json`.
+> - hecho: se crearon y pushearon los repos [blaspinto5/blasmcp](https://github.com/blaspinto5/blasmcp) y [blaspinto5/claude-work-mcp](https://github.com/blaspinto5/claude-work-mcp), ambos publicos, con `gh` ya autenticado como `blaspinto5`.
+> - aviso_dado: se le advirtio a Blas que el vault publico expone su nombre completo y estructura de carpetas locales en texto plano; confirmo que da lo mismo ("es un entorno que cree para este proyecto").
+> - beneficio_colateral: `claude-work-mcp` ahora es un repo git de verdad, lo que resuelve uno de los dos bloqueos reportados en `HANDOFF-20260710-144300-CLAUDE-CODE-0008` para correr el orquestador (`repo_path` ya puede apuntar ahi). Sigue pendiente que `codex` resuelva en el PATH de la terminal.
+
+> [!success] Verificacion
+> - `git push -u origin main` exitoso en ambos repos (`new branch main -> main`).
+> - Ningun archivo con datos locales sensibles (`*.local.json`) quedo incluido en los commits; se confirmo revisando `git status`/`git add -A` antes de comitear.
+
+> [!todo] Siguiente movimiento
+> - Si Blas cambia de opinion sobre la visibilidad, `gh repo edit blaspinto5/<repo> --visibility private` en cualquier momento.
+> - Para destrabar la ejecucion real del orquestador falta resolver `codex` en PATH (ver `HANDOFF-20260710-144300-CLAUDE-CODE-0008`).
+
+conexiones:
+
+- actor: [[Atlas/Actores/Claude Code]]
+- nodo_grafico: [[Handoffs/Claude Code - 2026-07-10 15-05 - HANDOFF-20260710-150500-CLAUDE-CODE-0009]]
+- dueno: [[Atlas/Actores/Blas]]
+- contraparte: [[Atlas/Actores/Codex]]
+- contraparte: [[Atlas/Actores/Claude Cowork]]
+- concepto: [[Atlas/Conceptos/MCP]]
+- protocolo: [[Atlas/Protocolos/Handoff]]
 - proyecto: [[Proyectos/20260710-1530-orquestador-claude-codex]]
